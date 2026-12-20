@@ -2,6 +2,12 @@
 
 Browser extension that shows every image, thumbnail, logo, video and font on a page and downloads them in original quality.
 
+![Media Downloader in dark mode](screenshots/dark.png)
+
+| Light | Update ready |
+| --- | --- |
+| ![Light mode](screenshots/light.png) | ![Install update bar](screenshots/update-bar.png) |
+
 - `src/` is the Firefox build. This is the one that auto-updates.
 - `chrome/` is the Chrome build (loaded unpacked; Chrome can't auto-update it from here).
 - `releases/` holds each packaged Firefox version as `.xpi`.
