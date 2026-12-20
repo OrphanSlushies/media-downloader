@@ -1,0 +1,13 @@
+{
+  "addons": {
+    "{9e83fa78-a03e-4754-b9aa-e0c33d07bf87}": {
+      "updates": [
+        {
+          "version": "1.4.3",
+          "update_link": "https://raw.githubusercontent.com/OrphanSlushies/media-downloader/main/releases/media-downloader-1.4.3.xpi",
+          "update_hash": "sha256:ac9ad47c989264adbeea9ad9045a1cac424cba00e006896af51c0c8e4a112052"
+        }
+      ]
+    }
+  }
+}
