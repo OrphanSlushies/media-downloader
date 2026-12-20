@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Media Downloader",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "description": "See every image, thumbnail, logo and video on a page and download them in original quality.",
   "permissions": [
     "activeTab",

@@ -1,4 +1,4 @@
-/*! Glass UI kit v1.0.0 — theme from Watch Later & Playlist Manager v1.3.1 */
+/*! App Dev Kit v2.1.0 UI: Glass look (Watch Later & Playlist Manager v1.3.1) + Clean look (Clean UI Kit v1.0.0) */
 :host { all: initial; }
 * { box-sizing: border-box; }
 
@@ -32,10 +32,10 @@
 .panel::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 140px; pointer-events: none; border-radius: 28px 28px 0 0;
   background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0)); }
 .panel.dark { --fg:#f3f3f5; --mut:rgba(235,235,245,.6); --line:rgba(255,255,255,.16); --hair:rgba(255,255,255,.07);
-  --glass:rgba(255,255,255,.07); --glass2:rgba(255,255,255,.12); --hover:rgba(255,255,255,.1); --acc:#3ea6ff; --acc2:#8fd0ff;
-  --sel:rgba(62,166,255,.18); --sheen:rgba(255,255,255,.22);
-  background: linear-gradient(145deg, rgba(40,40,50,.66), rgba(18,18,24,.58) 50%, rgba(30,34,52,.62)); }
-.panel.dark::before { background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,0)); }
+  --glass:rgba(255,255,255,.05); --glass2:rgba(255,255,255,.09); --hover:rgba(255,255,255,.08); --acc:#3ea6ff; --acc2:#8fd0ff;
+  --sel:rgba(62,166,255,.16); --sheen:rgba(255,255,255,.12);
+  background: linear-gradient(145deg, rgba(24,24,28,.84), rgba(12,12,14,.8) 50%, rgba(18,19,26,.82)); }
+.panel.dark::before { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0)); }
 .panel > * { position: relative; }
 
 header { display: flex; align-items: center; gap: 10px; padding: 18px 22px 14px; }
@@ -138,7 +138,7 @@ footer .msg.err { color: #ff3b30; font-weight: 500; }
   background: var(--glass2); border: 1px solid var(--line); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%);
   box-shadow: inset 0 1px 0 var(--sheen), 0 20px 60px rgba(0,0,0,.35); animation: pop .2s ease; }
 .panel:not(.dark) .dialog { background: rgba(255,255,255,.82); }
-.panel.dark .dialog { background: rgba(40,40,48,.85); }
+.panel.dark .dialog { background: rgba(26,26,30,.92); }
 .dialog h2 { margin: 0 0 12px; font-size: 19px; }
 .dialog ul { margin: 8px 0; padding-left: 18px; color: var(--mut); }
 .dialog .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; }
@@ -203,7 +203,7 @@ input:disabled { opacity: .4; cursor: default; }
   backdrop-filter: blur(30px) saturate(190%); -webkit-backdrop-filter: blur(30px) saturate(190%);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.85), 0 18px 44px rgba(0,0,0,.28); }
 .menu.dark { --fg:#f3f3f5; --sel:rgba(62,166,255,.22); --acc:#3ea6ff;
-  background: rgba(40,40,50,.8); border-color: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 44px rgba(0,0,0,.55); }
+  background: rgba(24,24,28,.92); border-color: rgba(255,255,255,.12); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 44px rgba(0,0,0,.55); }
 .menu .opt { display: flex; gap: 8px; align-items: center; padding: 8px 14px 8px 8px; border-radius: 10px; cursor: pointer; white-space: nowrap; }
 .menu .opt:hover { background: var(--sel); }
 .menu .opt.on { font-weight: 600; }
@@ -222,7 +222,7 @@ button.primary { color: #fff; border-color: rgba(255,255,255,.35); background: l
   box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 18px rgba(30,110,240,.35); }
 button.primary:hover:not(:disabled) { background: linear-gradient(135deg, var(--acc2), var(--acc)); }
 .pl.rm .ic { color: var(--acc); font-weight: 700; }
-.panel.dark .chip.on { background: rgba(255,255,255,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 10px rgba(0,0,0,.35); }
+.panel.dark .chip.on { background: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 2px 10px rgba(0,0,0,.35); }
 .seg .chip.on { color: var(--acc); }
 .pls .list2::-webkit-scrollbar { width: 10px; }
 .pls .list2::-webkit-scrollbar-track { background: transparent; }
@@ -263,3 +263,101 @@ html.gl-page:has(.panel.dark) .gl-bg {
 .row-flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .stack::-webkit-scrollbar { width: 10px; }
 .stack::-webkit-scrollbar-thumb { background: rgba(127,127,127,.35); border-radius: 999px; border: 3px solid transparent; background-clip: content-box; }
+
+/* Firefox has no ::-webkit-scrollbar: give it the same thin scrollbars (App Dev Kit v2.1.0).
+   Scoped so Chrome and Edge keep their ::-webkit-scrollbar styling. */
+@supports not selector(::-webkit-scrollbar) {
+  .panel, .panel *, .menu, html.gl-page, html.gl-page body { scrollbar-width: thin; scrollbar-color: rgba(127,127,127,.45) transparent; }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Clean look (from Clean UI Kit v1.0.0 / ROM Tools 2.x), as a second look for
+   the same components. Turn it on with the class "clean" on the .panel
+   (GlassUI.lookSwitch does this for you). Flat cards, macOS-style buttons,
+   no blur: cheaper to draw and easier to read. Colours from ui/clean/tokens.
+   ─────────────────────────────────────────────────────────────────────────── */
+.panel.clean { --fg:#1D1D1F; --mut:#6E6E73; --line:#00000016; --hair:#0000000F; --glass:#FFFFFF; --glass2:#FFFFFF;
+  --hover:#0000000A; --acc:#007AFF; --acc2:#007AFF; --sel:#007AFF1A; --sheen:transparent; --box:#00000040;
+  --btn:#FFFFFF; --btn-edge:#00000028; --btn-hover:#F8F8F9; --btn-press:#E8E8EB; --seg-track:#00000012; --seg-on:#FFFFFF;
+  --track:#00000016; --field:#FFFFFF; --field-edge:#00000028; --card:#FFFFFF; --good:#28B44B; --warn:#E68C00; --bad:#E6322D;
+  font: 13.5px/1.4 "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Inter, sans-serif;
+  border-radius: 12px; background: #F6F6F7; border: 1px solid #00000020; backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12); animation: none; }
+.panel.clean.dark { --fg:#ECECEE; --mut:#98989E; --line:#FFFFFF18; --hair:#FFFFFF14; --glass:#2C2C30; --glass2:#2C2C30;
+  --hover:#FFFFFF0D; --acc:#0A84FF; --acc2:#0A84FF; --sel:#0A84FF26; --box:#FFFFFF40;
+  --btn:#56565C; --btn-edge:#FFFFFF28; --btn-hover:#626268; --btn-press:#707076; --seg-track:#FFFFFF16; --seg-on:#626268;
+  --track:#FFFFFF22; --field:#1E1E21; --field-edge:#FFFFFF26; --card:#2C2C30; --good:#30D158; --warn:#FF9F0A; --bad:#FF453A;
+  background: #1C1C1F; }
+.panel.clean::before { display: none; }
+.panel.clean.full { border-radius: 12px; }
+.panel.clean header h1 { font: 600 20px/1.2 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; letter-spacing: 0; }
+
+/* cards and columns */
+.panel.clean aside, .panel.clean main, .panel.clean .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 1px 2px rgba(0,0,0,.05); }
+.panel.clean.dark aside, .panel.clean.dark main, .panel.clean.dark .card { box-shadow: none; }
+.panel.clean .row { border-radius: 6px; }
+.panel.clean .row.sel { background: var(--sel); border-color: transparent; }
+.panel.clean .row img, .panel.clean .row .noimg { border-radius: 6px; box-shadow: none; }
+.panel.clean .row .d, .panel.clean header .count, .panel.clean .priv { background: var(--seg-track); border-color: transparent; }
+.panel.clean .pl { border-radius: 6px; }
+.panel.clean .pl.on { background: var(--sel); border-color: transparent; box-shadow: none; color: var(--acc); }
+.panel.clean .pl .ic { border-radius: 6px; background: var(--seg-track); border-color: transparent; }
+
+/* buttons */
+.panel.clean button, .panel.clean select { border-radius: 6px; border: 1px solid var(--btn-edge); background: var(--btn);
+  backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+.panel.clean button { padding: 5px 13px; min-height: 28px; }
+.panel.clean button:hover:not(:disabled) { background: var(--btn-hover); transform: none; }
+.panel.clean button:active:not(:disabled) { background: var(--btn-press); }
+.panel.clean button.primary { color: #fff; border-color: transparent; background: var(--acc); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.panel.clean button.primary:hover:not(:disabled) { background: var(--acc); filter: brightness(1.08); }
+.panel.clean button.danger { color: #fff; border-color: transparent; background: var(--bad); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.panel.clean button.danger:hover:not(:disabled) { background: var(--bad); filter: brightness(1.08); }
+.panel.clean button.link { background: none; border: 0; box-shadow: none; color: var(--acc); }
+.panel.clean button.icon { width: 32px; height: 28px; }
+
+/* segmented control and chips */
+.panel.clean .chips { border-radius: 7px; padding: 2px; background: var(--seg-track); border: 0; }
+.panel.clean .chip { border-radius: 5px; border: 0; background: transparent; box-shadow: none; min-height: 24px; padding: 3px 11px; }
+.panel.clean .chip:hover:not(:disabled) { background: transparent; }
+.panel.clean .chip.on, .panel.clean.dark .chip.on { background: var(--seg-on); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.18); font-weight: 600; }
+
+/* fields */
+.panel.clean input[type=search], .panel.clean input[type=text], .panel.clean textarea { border-radius: 6px; border: 1px solid var(--field-edge);
+  background: var(--field); box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 6px 10px; }
+.panel.clean input[type=search]:focus, .panel.clean input[type=text]:focus, .panel.clean textarea:focus, .panel.clean select:focus {
+  border-color: var(--acc); box-shadow: 0 0 0 3px var(--sel); }
+
+/* checkboxes and radios */
+.panel.clean input[type=checkbox], .panel.clean input[type=radio] { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--box); background: var(--field); box-shadow: none; }
+.panel.clean input[type=radio] { border-radius: 50%; }
+.panel.clean input[type=checkbox]:checked, .panel.clean input[type=radio]:checked { background: var(--acc); border-color: transparent; box-shadow: none; }
+.panel.clean input[type=checkbox]::before { width: 9px; height: 9px; }
+
+/* progress card */
+.panel.clean .progress { border-radius: 10px; background: var(--card); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.panel.clean .progress .pct { font: 600 22px "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; }
+.panel.clean .track, .panel.clean.dark .track { height: 10px; background: var(--track); box-shadow: none; }
+.panel.clean .fill { background: var(--acc); box-shadow: none; }
+.panel.clean .fill.red { background: var(--bad); box-shadow: none; }
+.panel.clean .fill::after { display: none; }
+
+/* labels */
+.panel.clean .ver { background: var(--acc); box-shadow: none; border-radius: 5px; }
+.panel.clean .badge { background: var(--bad); border-radius: 5px; }
+
+/* dialogs and dropdown menus */
+.panel.clean .modal { border-radius: 12px; backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(0,0,0,.28); }
+.panel.clean .dialog, .panel.clean:not(.dark) .dialog, .panel.clean.dark .dialog { border-radius: 12px; background: var(--glass2);
+  backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+.panel.clean .dialog .gsel { border-radius: 6px; }
+.menu.clean { border-radius: 8px; padding: 4px; background: #FFFFFF; border: 1px solid #00000020; backdrop-filter: none; -webkit-backdrop-filter: none;
+  box-shadow: 0 10px 28px rgba(0,0,0,.18); --acc:#007AFF; --sel:#007AFF; font: 13.5px "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+.menu.clean.dark { background: #2C2C30; border-color: #FFFFFF20; --acc:#0A84FF; --sel:#0A84FF; }
+.menu.clean .opt { border-radius: 5px; padding: 5px 12px 5px 6px; }
+.menu.clean .opt:hover { color: #fff; }
+.menu.clean .opt:hover .tick { color: #fff; }
+
+/* page background: flat instead of colour blobs */
+html.gl-page:has(.panel.clean) .gl-bg { background: #EAEAED; }
+html.gl-page:has(.panel.clean.dark) .gl-bg { background: #141416; }

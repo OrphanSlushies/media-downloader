@@ -3,6 +3,16 @@
 /* exported MD_CHANGELOG */
 const MD_CHANGELOG = [
   {
+    version: "1.4.4",
+    date: "2026-12-20 5:15 PM ET",
+    issue: "Media Downloader was still on Glass UI kit v1.0.0. It now uses App Dev Kit v2.1.0, the kit every app in the suite shares.",
+    fixed: [
+      "Darker dark-mode glass on the panel, dialogs, dropdown menus and selected chips, so it blends in on dark sites.",
+      "Thin scrollbars that match the look in Firefox too.",
+      "Your Light / System / Dark choice is saved with Firefox's own storage.",
+    ],
+  },
+  {
     version: "1.4.3",
     date: "2026-12-20 12:40 AM ET",
     issue: "Updates had to be installed by hand from a zip. Media Downloader now lives on GitHub (github.com/OrphanSlushies/media-downloader), and Firefox can update it on its own.",

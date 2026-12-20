@@ -1,7 +1,7 @@
 # Media Downloader
 
 See every image, thumbnail, logo and video on a web page, and download them in original quality.
-Built on Glass UI kit v1.0.0, with the same look as Watch Later & Playlist Manager.
+Built on App Dev Kit v2.1.0 (the successor to Glass UI kit), with the same look as Watch Later & Playlist Manager.
 
 ## Install / update
 
@@ -65,6 +65,7 @@ No site access at install, no analytics, no remote code. Nothing leaves your bro
 
 ## Version history
 
+- **v1.4.4** (Dec 2026): updated to App Dev Kit v2.1.0. Darker dark-mode glass that blends in better, thin matching scrollbars in Firefox, and your theme is saved with Firefox's own storage.
 - **v1.4.3** (Dec 2026): Firefox auto-update from GitHub (github.com/OrphanSlushies/media-downloader). New versions download on their own; you get a notification, a green ↑ on the icon and an **Install update** bar in the app.
 - **v1.4.2** (Nov 2026): only real Esc presses close the panel, no closing in the first moments, double-clicks ignored, new Troubleshooting log in Settings.
 - **v1.4.1** (Nov 2026): the panel no longer closes by itself or needs a second click (stale panels replaced, restored if a site removes it, protected from site styles, safer click-outside).
